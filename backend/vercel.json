@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "echo using prebuilt dist",
+  "installCommand": "npm ci --omit=dev",
+  "regions": ["fra1"]
+}
