@@ -6,7 +6,7 @@ share cars and choose meals for camping trips, and review events they attended. 
 create and manage their own events, and administrators oversee the platform.
 
 Graduation project, Software Engineering, İstanbul Nişantaşı University (ESOF433, 2026-2027 Fall).
-Team: Mostafa Tamer Rafik, Eslam Ashraf Elshazly, Eyad Loai Dokash. Advisor: Dr. Sibel Boran.
+Team: Eslam Ashraf Elshazly (20222022513), Mostafa Tamer Rafik (20232022013). Advisor: Dr. Sibel Boran.
 
 **Live site:** https://natureguard-web.vercel.app
 **Live API:** https://natureguard-api.vercel.app (OpenAPI description in `backend/openapi.json`)
