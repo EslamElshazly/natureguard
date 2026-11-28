@@ -1,0 +1,9 @@
+# dist/ is uploaded: run `npm run build` before `vercel deploy`.
+node_modules
+.env
+.env.*
+src
+tests
+scripts
+drizzle
+openapi.json

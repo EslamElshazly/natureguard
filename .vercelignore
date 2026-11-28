@@ -1,0 +1,7 @@
+backend
+node_modules
+.next
+.env
+.env.*
+DEMO-ACCOUNTS.md
+start-demo.ps1
