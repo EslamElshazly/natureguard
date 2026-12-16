@@ -21,7 +21,7 @@ export function BookingPanel({ event, signedIn }: { event: EventItem; signedIn: 
 
   if (mine?.status === "confirmed" || mine?.status === "attended") {
     return (
-      <div className="space-y-2 rounded-xl bg-green-50 p-4 text-sm text-[#3F7D4E]">
+      <div className="space-y-2 rounded-xl bg-moss p-4 text-sm text-forest">
         <p className="font-semibold">{mine.status === "attended" ? "You attended this event" : "You are booked"}</p>
         <Link href="/bookings" className="underline">
           Manage my bookings
@@ -44,8 +44,8 @@ export function BookingPanel({ event, signedIn }: { event: EventItem; signedIn: 
     };
     return (
       <div className="space-y-2">
-        <p className="text-sm text-[#8B5E3C]">Your seat is held. Complete the payment to confirm it.</p>
-        <Button onClick={resume} disabled={busy} className="w-full bg-[#8B5E3C] hover:bg-[#724C30]">
+        <p className="text-sm text-earth">Your seat is held. Complete the payment to confirm it.</p>
+        <Button onClick={resume} disabled={busy} className="w-full">
           {busy ? "Opening checkout..." : "Complete payment"}
         </Button>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
@@ -54,7 +54,7 @@ export function BookingPanel({ event, signedIn }: { event: EventItem; signedIn: 
   }
 
   if (event.status !== "published" || started) {
-    return <p className="rounded-xl bg-gray-50 p-4 text-sm text-[#6A7282]">Booking is closed for this event.</p>;
+    return <p className="rounded-xl bg-moss p-4 text-sm text-stone">Booking is closed for this event.</p>;
   }
 
   if (event.spotsLeft === 0) {
@@ -65,7 +65,7 @@ export function BookingPanel({ event, signedIn }: { event: EventItem; signedIn: 
     return (
       <Link
         href={`/login?next=${encodeURIComponent(`/events/${event.id}`)}`}
-        className={cn(buttonVariants(), "w-full bg-[#8B5E3C] hover:bg-[#724C30]")}
+        className={cn(buttonVariants(), "w-full")}
       >
         Log in to book
       </Link>

@@ -82,7 +82,7 @@ export function EventGallery({ eventId }: { eventId: string }) {
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold text-[#1E2939]">Event photos</h2>
+        <h2 className="text-xl font-semibold text-ink">Event photos</h2>
         {data.canUpload && (
           <>
             <input
@@ -93,7 +93,7 @@ export function EventGallery({ eventId }: { eventId: string }) {
               className="hidden"
               onChange={(e) => void upload(e.target.files)}
             />
-            <Button size="sm" disabled={busy} onClick={() => input.current?.click()} className="bg-[#3A5B22] hover:bg-[#2F4A1B]">
+            <Button size="sm" disabled={busy} onClick={() => input.current?.click()}>
               {busy ? "Uploading..." : "Add photos"}
             </Button>
           </>
@@ -101,7 +101,7 @@ export function EventGallery({ eventId }: { eventId: string }) {
       </div>
 
       {data.media.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-[#D9D9D9] p-6 text-center text-sm text-[#6A7282]">
+        <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-stone">
           No photos yet. JPEG, PNG or WebP, up to 10 MB each.
         </p>
       ) : (
@@ -111,7 +111,7 @@ export function EventGallery({ eventId }: { eventId: string }) {
               key={media.id}
               type="button"
               onClick={() => setOpen(media)}
-              className="relative h-40 cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 md:h-48"
+              className="relative h-40 cursor-zoom-in overflow-hidden rounded-xl bg-moss md:h-48"
               aria-label={`Open photo by ${media.uploader.fullName}`}
             >
               <Image src={media.url} alt={`Photo by ${media.uploader.fullName}`} fill className="object-cover" sizes="(min-width: 768px) 33vw, 50vw" />
@@ -120,7 +120,7 @@ export function EventGallery({ eventId }: { eventId: string }) {
         </div>
       )}
 
-      {message && <p className="text-sm text-[#6A7282]">{message}</p>}
+      {message && <p className="text-sm text-stone">{message}</p>}
 
       {open && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setOpen(null)}>

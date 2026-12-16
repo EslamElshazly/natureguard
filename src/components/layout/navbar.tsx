@@ -4,12 +4,9 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu";
+import { Logo } from "@/components/layout/logo";
+import { PendingDot } from "@/components/layout/pending-dot";
+import { buttonVariants } from "@/components/ui/button";
 import { navLinks } from "@/data/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -31,89 +28,110 @@ export function Navbar({ user }: NavbarProps) {
   const authPages = ["/", "/login", "/signup", "/forgot-password", "/update-password"];
   const loginHref = pathname && !authPages.includes(pathname) ? `/login?next=${encodeURIComponent(pathname)}` : "/login";
 
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname?.startsWith(`${href}/`));
+  const close = () => setOpen(false);
+  const textLink = "inline-flex min-h-11 items-center text-sm font-medium whitespace-nowrap transition-colors";
+
   const authLinks = user ? (
     <>
       {user.organizer && (
-        <Link href="/organizer" onClick={() => setOpen(false)} className="text-sm font-medium text-[#8B5E3C] hover:underline">
+        <Link href="/organizer" onClick={close} className={cn(textLink, isActive("/organizer") ? "text-forest" : "text-stone hover:text-ink")}>
           Organizer
         </Link>
       )}
-      <Link href="/bookings" onClick={() => setOpen(false)} className="text-sm font-medium text-[#3F7D4E] hover:underline">
+      <Link href="/bookings" onClick={close} className={cn(textLink, isActive("/bookings") ? "text-forest" : "text-stone hover:text-ink")}>
         My bookings
       </Link>
-      <button type="button" onClick={signOut} className="cursor-pointer text-sm text-gray-500 hover:text-black">
+      <button type="button" onClick={signOut} className={buttonVariants({ variant: "outline", size: "sm" })}>
         Sign out
       </button>
     </>
   ) : (
     <>
-      <Link href={loginHref} onClick={() => setOpen(false)} className="text-sm text-gray-600 hover:text-black">
+      <Link href={loginHref} onClick={close} className={cn(textLink, "text-ink-soft hover:text-forest")}>
         Log in
       </Link>
-      <Link
-        href="/signup"
-        onClick={() => setOpen(false)}
-        className="rounded-md bg-[#3A5B22] px-4 py-2 text-sm font-medium text-white hover:bg-[#2F4A1B]"
-      >
+      <Link href="/signup" onClick={close} className={buttonVariants({ size: "sm" })}>
         Sign up
       </Link>
     </>
   );
 
   return (
-    <header className="absolute z-20 w-full bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:grid md:grid-cols-3">
-        <Link href="/" className="justify-self-start text-2xl font-bold tracking-tight">
-          NatureGuard
+    <header
+      style={{ viewTransitionName: "site-header" }}
+      className="sticky top-0 z-40 w-full border-b border-line/70 bg-white/90 backdrop-blur-md"
+    >
+      <div className="shell flex h-16 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" onClick={close} className="justify-self-start text-ink">
+          <Logo />
         </Link>
 
-        <NavigationMenu className="hidden justify-self-center md:flex">
-          <NavigationMenuList className="gap-8">
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex gap-1">
             {navLinks.map((link) => (
-              <NavigationMenuItem key={link.href}>
-                <NavigationMenuLink
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
-                    "text-sm transition-colors hover:text-black",
-                    pathname === link.href ? "font-medium text-black" : "text-gray-500"
+                    "relative inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors",
+                    isActive(link.href) ? "bg-moss text-forest" : "text-stone hover:text-ink"
                   )}
-                  render={<Link href={link.href}>{link.label}</Link>}
-                />
-              </NavigationMenuItem>
+                >
+                  {link.label}
+                  <PendingDot className="absolute right-1 top-1.5" />
+                </Link>
+              </li>
             ))}
-          </NavigationMenuList>
-        </NavigationMenu>
+          </ul>
+        </nav>
 
-        <div className="hidden items-center gap-5 justify-self-end md:flex">{authLinks}</div>
+        <div className="hidden items-center gap-6 justify-self-end lg:flex">{authLinks}</div>
 
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
-          className="rounded-md p-2 text-gray-700 md:hidden"
+          className="-mr-2.5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink lg:hidden"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
-      {open && (
-        <nav className="border-t border-gray-100 bg-white px-6 pb-6 pt-2 shadow-md md:hidden">
-          <ul className="flex flex-col gap-1">
+      <div
+        id="mobile-menu"
+        inert={!open}
+        className={cn(
+          "absolute inset-x-0 top-full grid overflow-hidden bg-white shadow-lg transition-[grid-template-rows,visibility] duration-300 ease-out-soft lg:hidden",
+          open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+        )}
+      >
+        <nav aria-label="Mobile" className="min-h-0">
+          <ul className="shell flex flex-col pt-2">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  onClick={() => setOpen(false)}
-                  className={cn("block py-2 text-sm", pathname === link.href ? "font-medium text-black" : "text-gray-600")}
+                  onClick={close}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={cn(
+                    "flex h-12 items-center rounded-lg px-3 text-base font-medium",
+                    isActive(link.href) ? "bg-moss text-forest" : "text-ink-soft"
+                  )}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex items-center gap-5 border-t border-gray-100 pt-4">{authLinks}</div>
+          <div className="shell pt-3 pb-5">
+            <div className="flex flex-wrap items-center gap-6 border-t border-line px-3 pt-4">{authLinks}</div>
+          </div>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

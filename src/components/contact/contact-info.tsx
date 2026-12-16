@@ -1,21 +1,25 @@
-// List of contact detail cards for email, phone, and office.
+// List of contact details for email, phone, and office.
 import { contactInfo } from "@/data/contact";
 
 export function ContactInfo() {
   return (
-    <div className="space-y-4">
+    <ul className="divide-y divide-line border-y border-line lg:self-start">
       {contactInfo.map((item) => (
-        <div key={item.title} className="flex items-start gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-50">
-            <item.icon className="h-5 w-5 text-[#16A34A]" />
-          </div>
+        <li key={item.title} className="flex items-start gap-4 py-6">
+          <item.icon className="mt-1 h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
           <div>
-            <h2 className="font-semibold text-[#1E2939]">{item.title}</h2>
-            <p className="text-sm font-medium text-[#364153]">{item.value}</p>
-            <p className="mt-1 text-sm text-[#6A7282]">{item.description}</p>
+            <h2 className="text-sm text-stone">{item.title}</h2>
+            {item.href ? (
+              <a href={item.href} className="text-lg font-semibold text-ink underline-offset-4 transition-colors hover:text-forest hover:underline">
+                {item.value}
+              </a>
+            ) : (
+              <p className="text-lg font-semibold text-ink">{item.value}</p>
+            )}
+            <p className="mt-1 text-sm text-stone">{item.description}</p>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

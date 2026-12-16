@@ -22,7 +22,7 @@ export default async function MockCheckoutPage({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-lg px-4 pb-16 pt-28">
+    <div className="mx-auto max-w-lg px-4 pb-16 pt-12">
       <MockCheckout payment={loaded.payment} eventTitle={loaded.eventTitle} holdExpiresAt={loaded.holdExpiresAt} />
     </div>
   );

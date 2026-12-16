@@ -56,29 +56,29 @@ export function OrganizerLogistics({ eventId, editable }: Props) {
   };
 
   if (error) return <p role="alert" className="text-sm text-red-600">{error}</p>;
-  if (!transport || !meals) return <p className="text-sm text-[#6A7282]">Loading transport and meals...</p>;
+  if (!transport || !meals) return <p className="text-sm text-stone">Loading transport and meals...</p>;
 
   return (
     <div className="space-y-10">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-[#1E2939]">Transport</h2>
+        <h2 className="text-lg font-semibold text-ink">Transport</h2>
         {transport.cars.length === 0 && (
-          <p className="text-sm text-[#6A7282]">No cars yet. Participants with a car can offer it from the event page.</p>
+          <p className="text-sm text-stone">No cars yet. Participants with a car can offer it from the event page.</p>
         )}
         <div className="grid gap-4 md:grid-cols-2">
           {transport.cars.map((car) => {
             const free = car.seats - car.taken;
             return (
-              <div key={car.id} className="space-y-3 rounded-2xl border border-[#E5E7EB] bg-white p-4">
+              <div key={car.id} className="space-y-3 rounded-2xl border border-line bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold text-[#1E2939]">{car.driver.fullName}</p>
-                    <p className="text-xs text-[#6A7282]">
+                    <p className="font-semibold text-ink">{car.driver.fullName}</p>
+                    <p className="text-xs text-stone">
                       {car.driver.phone ?? "no phone"} · {[car.vehicleDescription, car.plate].filter(Boolean).join(" · ") || "no vehicle details"}
                     </p>
-                    {car.notes && <p className="text-xs text-[#6A7282]">{car.notes}</p>}
+                    {car.notes && <p className="text-xs text-stone">{car.notes}</p>}
                   </div>
-                  <span className="rounded-full bg-[#F6F7F4] px-2.5 py-0.5 text-xs font-semibold text-[#364153]">
+                  <span className="rounded-full bg-moss px-2.5 py-0.5 text-xs font-semibold text-ink-soft">
                     {car.taken}/{car.seats}
                   </span>
                 </div>
@@ -86,7 +86,7 @@ export function OrganizerLogistics({ eventId, editable }: Props) {
                   {car.passengers.map((p) => (
                     <li key={p.assignmentId} className="flex items-center justify-between gap-2">
                       <span>
-                        {p.fullName} <span className="text-xs text-[#6A7282]">{p.phone}</span>
+                        {p.fullName} <span className="text-xs text-stone">{p.phone}</span>
                       </span>
                       {editable && (
                         <button
@@ -100,14 +100,14 @@ export function OrganizerLogistics({ eventId, editable }: Props) {
                       )}
                     </li>
                   ))}
-                  {car.passengers.length === 0 && <li className="text-[#6A7282]">Empty</li>}
+                  {car.passengers.length === 0 && <li className="text-stone">Empty</li>}
                 </ul>
                 {editable && free > 0 && transport.unassigned.length > 0 && (
                   <select
                     aria-label={`Add a passenger to ${car.driver.fullName}'s car`}
                     disabled={busy}
                     defaultValue=""
-                    className="h-9 w-full rounded-[10px] border border-[#D9D9D9] bg-white px-3 text-sm"
+                    className="h-11 w-full rounded-lg border border-input bg-white px-3.5 text-sm"
                     onChange={(e) => {
                       const participationId = e.target.value;
                       e.target.value = "";
@@ -138,7 +138,7 @@ export function OrganizerLogistics({ eventId, editable }: Props) {
             );
           })}
         </div>
-        <div className="rounded-xl bg-amber-50 p-4 text-sm text-[#8B5E3C]">
+        <div className="rounded-xl bg-amber-50 p-4 text-sm text-earth">
           <p className="font-medium">Waiting for a seat ({transport.unassigned.length})</p>
           {transport.unassigned.length === 0 ? (
             <p>Nobody is waiting.</p>
@@ -155,16 +155,16 @@ export function OrganizerLogistics({ eventId, editable }: Props) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-[#1E2939]">Meals</h2>
-        {meals.meals.length === 0 && <p className="text-sm text-[#6A7282]">No meal options yet.</p>}
+        <h2 className="text-lg font-semibold text-ink">Meals</h2>
+        {meals.meals.length === 0 && <p className="text-sm text-stone">No meal options yet.</p>}
         <ul className="space-y-2">
           {meals.meals.map((meal) => (
-            <li key={meal.id} className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3 text-sm">
+            <li key={meal.id} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-3 text-sm">
               <div>
-                <p className="font-medium text-[#1E2939]">
-                  {meal.name} {!meal.isActive && <span className="text-xs font-normal text-[#6A7282]">(removed)</span>}
+                <p className="font-medium text-ink">
+                  {meal.name} {!meal.isActive && <span className="text-xs font-normal text-stone">(removed)</span>}
                 </p>
-                <p className="text-xs text-[#6A7282]">
+                <p className="text-xs text-stone">
                   {meal.estimatedCostKurus !== null ? `~${formatTry(meal.estimatedCostKurus)} per person · ` : ""}
                   {meal.selectionCount ?? 0} chosen
                 </p>
@@ -185,7 +185,7 @@ export function OrganizerLogistics({ eventId, editable }: Props) {
         {editable && <AddMealForm onAdd={(body) => run(() => authedFetch(`/events/${eventId}/meals`, { method: "POST", body }), "Meal added.")} />}
       </section>
 
-      {message && <p className="text-sm text-[#6A7282]">{message}</p>}
+      {message && <p className="text-sm text-stone">{message}</p>}
     </div>
   );
 }
@@ -213,21 +213,21 @@ function AddMealForm({ onAdd }: { onAdd: (body: object) => Promise<boolean> }) {
   };
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="grid gap-3 rounded-xl bg-[#F6F7F4] p-4 md:grid-cols-[1fr_1fr_140px_auto] md:items-end">
+    <form onSubmit={handleSubmit(submit)} className="grid gap-3 rounded-xl bg-moss p-4 md:grid-cols-[1fr_1fr_140px_auto] md:items-end">
       <Field data-invalid={!!errors.name}>
         <FieldLabel htmlFor="mealName">Meal</FieldLabel>
-        <Input id="mealName" className="h-9 bg-white" placeholder="Campfire dinner" {...register("name", { required: "Name is required", minLength: { value: 2, message: "Too short" } })} />
+        <Input id="mealName" className="bg-white" placeholder="Campfire dinner" {...register("name", { required: "Name is required", minLength: { value: 2, message: "Too short" } })} />
         {errors.name && <FieldError errors={[errors.name]} />}
       </Field>
       <Field>
         <FieldLabel htmlFor="mealDescription">Details</FieldLabel>
-        <Input id="mealDescription" className="h-9 bg-white" placeholder="Grilled vegetables, bread" {...register("description")} />
+        <Input id="mealDescription" className="bg-white" placeholder="Grilled vegetables, bread" {...register("description")} />
       </Field>
       <Field>
         <FieldLabel htmlFor="mealCost">Cost per person (TRY)</FieldLabel>
-        <Input id="mealCost" type="number" min={0} step="0.01" className="h-9 bg-white" {...register("costTry")} />
+        <Input id="mealCost" type="number" min={0} step="0.01" className="bg-white" {...register("costTry")} />
       </Field>
-      <Button type="submit" size="sm" disabled={isSubmitting} className="bg-[#3A5B22] hover:bg-[#2F4A1B]">
+      <Button type="submit" size="sm" disabled={isSubmitting}>
         Add meal
       </Button>
     </form>

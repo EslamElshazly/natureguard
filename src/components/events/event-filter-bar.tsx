@@ -1,54 +1,57 @@
 // Search bar on the events page; submits category, text, and date as URL parameters.
-import { FaSearch } from "react-icons/fa";
+import Form from "next/form";
+import { Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { eventCategories } from "@/data/events";
 import type { EventFilters } from "@/types/event";
 
+const control =
+  "h-12 rounded-lg border border-input bg-white px-3.5 text-sm text-ink outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30";
+
 export function EventFilterBar({ filters }: { filters: EventFilters }) {
   return (
-    <section className="mx-auto -mt-10 max-w-3xl px-4">
-      <form
-        action="/events"
-        method="get"
-        className="flex flex-col gap-3 rounded-2xl bg-white p-3 shadow-md md:flex-row md:items-center"
-      >
-        <select
-          name="type"
-          defaultValue={filters.type}
-          className="h-11 cursor-pointer rounded-xl bg-[#7DB9E8] px-4 text-sm font-medium text-white md:w-auto"
-        >
-          {eventCategories.map((category) => (
-            <option key={category.label} value={category.label}>
-              {category.label}
-            </option>
-          ))}
-        </select>
-
+    <Form action="/events" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto]" key={JSON.stringify(filters)}>
+      <div className="relative sm:col-span-2 lg:col-span-1">
+        <label htmlFor="event-search" className="sr-only">
+          Search event or location
+        </label>
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone" aria-hidden="true" />
         <input
-          type="text"
+          id="event-search"
+          type="search"
           name="q"
           defaultValue={filters.query}
           placeholder="Search event or location"
-          className="h-11 flex-1 rounded-xl border border-[#E5E7EB] px-4 text-sm outline-none focus:border-[#3F7D4E]"
+          className={`${control} w-full pl-10 placeholder:text-stone`}
         />
+      </div>
 
-        <input
-          type="date"
-          name="date"
-          defaultValue={filters.date}
-          className="h-11 rounded-xl border border-[#E5E7EB] px-3 text-sm text-[#364153] outline-none focus:border-[#3F7D4E]"
-        />
+      <div>
+        <label htmlFor="event-type" className="sr-only">
+          Event type
+        </label>
+        <select id="event-type" name="type" defaultValue={filters.type} className={`${control} w-full cursor-pointer lg:w-40`}>
+          {eventCategories.map((category) => (
+            <option key={category.label} value={category.label}>
+              {category.label === "All" ? "All types" : category.label}
+            </option>
+          ))}
+        </select>
+      </div>
 
-        {filters.tab !== "All" && <input type="hidden" name="tab" value={filters.tab} />}
-        {filters.when === "past" && <input type="hidden" name="when" value="past" />}
+      <div>
+        <label htmlFor="event-date" className="sr-only">
+          Date
+        </label>
+        <input id="event-date" type="date" name="date" defaultValue={filters.date} className={`${control} w-full lg:w-44`} />
+      </div>
 
-        <button
-          type="submit"
-          aria-label="Search"
-          className="flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#8B5E3C] text-white md:w-11"
-        >
-          <FaSearch />
-        </button>
-      </form>
-    </section>
+      {filters.tab !== "All" && <input type="hidden" name="tab" value={filters.tab} />}
+      {filters.when === "past" && <input type="hidden" name="when" value="past" />}
+
+      <Button type="submit" size="lg" className="sm:col-span-2 lg:col-span-1">
+        Search
+      </Button>
+    </Form>
   );
 }

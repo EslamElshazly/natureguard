@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { apiFetch, errorMessage } from "@/lib/api";
 import type { ContactValues } from "@/types/forms";
 
 type ContactField = {
@@ -58,23 +59,31 @@ const contactFields: ContactField[] = [
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
-  const onSubmit: SubmitHandler<ContactValues> = () => {
-    setSubmitted(true);
-    reset();
+  const onSubmit: SubmitHandler<ContactValues> = async (values) => {
+    setError("");
+    setSubmitted(false);
+    try {
+      await apiFetch("/contact", { method: "POST", body: values });
+      setSubmitted(true);
+      reset();
+    } catch (err) {
+      setError(errorMessage(err));
+    }
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 shadow-md lg:col-span-2">
-      <h2 className="mb-6 text-2xl font-semibold text-[#1E2939]">Send us a message</h2>
+    <div>
+      <h2 className="heading-section mb-8 text-ink">Send us a message</h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {contactFields.map((item) => (
@@ -102,13 +111,18 @@ export function ContactForm() {
           </Field>
         ))}
 
-        <Button type="submit" className="w-full">
-          Send message
+        <Button type="submit" size="lg" disabled={isSubmitting}>
+          {isSubmitting ? "Sending..." : "Send message"}
         </Button>
 
         {submitted && (
-          <p className="text-sm text-[#16A34A]">
-            Thanks for your message. Sending will work once the backend is connected.
+          <p role="status" className="rounded-lg bg-moss p-4 text-forest">
+            Message sent. We will reply to your email within one working day.
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="text-sm text-red-700">
+            {error}
           </p>
         )}
       </form>

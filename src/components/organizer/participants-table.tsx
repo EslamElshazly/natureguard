@@ -30,10 +30,10 @@ type Props = {
 };
 
 const statusStyle: Record<ParticipationStatus, string> = {
-  confirmed: "bg-green-50 text-[#3F7D4E]",
+  confirmed: "bg-moss text-forest",
   pending_payment: "bg-amber-50 text-amber-800",
-  attended: "bg-sky-50 text-[#2F6E9E]",
-  cancelled: "bg-gray-100 text-gray-500",
+  attended: "bg-sky-50 text-lake",
+  cancelled: "bg-moss text-stone",
 };
 
 const statusText: Record<ParticipationStatus, string> = {
@@ -98,14 +98,14 @@ export function ParticipantsTable({ eventId, eventStatus, camping, paid, partici
   };
 
   if (participants.length === 0) {
-    return <p className="rounded-2xl border border-dashed border-[#D9D9D9] p-8 text-center text-[#6A7282]">No bookings yet.</p>;
+    return <p className="rounded-2xl border border-dashed border-line p-8 text-center text-stone">No bookings yet.</p>;
   }
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {cancelledCount > 0 ? (
-          <label className="flex items-center gap-2 text-sm text-[#6A7282]">
+          <label className="flex items-center gap-2 text-sm text-stone">
             <input type="checkbox" checked={showCancelled} onChange={(e) => setShowCancelled(e.target.checked)} />
             Show {cancelledCount} cancelled
           </label>
@@ -113,15 +113,15 @@ export function ParticipantsTable({ eventId, eventStatus, camping, paid, partici
           <span />
         )}
         {canMarkAttendance && (
-          <Button size="sm" onClick={markAttended} disabled={busy || selected.size === 0} className="bg-[#2F6E9E] hover:bg-[#245780]">
+          <Button size="sm" onClick={markAttended} disabled={busy || selected.size === 0} className="bg-lake hover:bg-lake-dark">
             Mark {selected.size || ""} as attended
           </Button>
         )}
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB] bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-white">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs uppercase text-[#6A7282]">
+          <thead className="border-b border-line bg-moss text-xs uppercase text-stone">
             <tr>
               {canMarkAttendance && <th className="w-10 p-3" aria-label="Select" />}
               <th className="p-3">Name</th>
@@ -133,7 +133,7 @@ export function ParticipantsTable({ eventId, eventStatus, camping, paid, partici
           </thead>
           <tbody>
             {rows.map((p) => (
-              <tr key={p.participationId} className="border-b border-[#F3F4F6] last:border-0">
+              <tr key={p.participationId} className="border-b border-moss last:border-0">
                 {canMarkAttendance && (
                   <td className="p-3">
                     {p.status === "confirmed" && (
@@ -146,16 +146,16 @@ export function ParticipantsTable({ eventId, eventStatus, camping, paid, partici
                     )}
                   </td>
                 )}
-                <td className="p-3 font-medium text-[#1E2939]">{p.fullName || "—"}</td>
-                <td className="p-3 text-[#364153]">
+                <td className="p-3 font-medium text-ink">{p.fullName || "—"}</td>
+                <td className="p-3 text-ink-soft">
                   <div>{p.phone ?? "—"}</div>
-                  <div className="text-xs text-[#6A7282]">{p.email}</div>
+                  <div className="text-xs text-stone">{p.email}</div>
                 </td>
                 <td className="p-3">
                   <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", statusStyle[p.status])}>{statusText[p.status]}</span>
                 </td>
                 {camping && (
-                  <td className="p-3 text-[#364153]">{p.hasCar ? "Driving" : p.needsSeat ? "Needs a seat" : "Own way"}</td>
+                  <td className="p-3 text-ink-soft">{p.hasCar ? "Driving" : p.needsSeat ? "Needs a seat" : "Own way"}</td>
                 )}
                 {canCancel && (
                   <td className="p-3 text-right">
@@ -181,7 +181,7 @@ export function ParticipantsTable({ eventId, eventStatus, camping, paid, partici
           </tbody>
         </table>
       </div>
-      {message && <p className="text-sm text-[#6A7282]">{message}</p>}
+      {message && <p className="text-sm text-stone">{message}</p>}
     </div>
   );
 }

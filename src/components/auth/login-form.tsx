@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm, type RegisterOptions, type SubmitHandler } from "react-hook-form";
-import { SocialButtons } from "@/components/auth/social-buttons";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -53,7 +52,7 @@ export function LoginForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
-    defaultValues: { email: "", password: "", remember: false },
+    defaultValues: { email: "", password: "" },
   });
 
   const onSubmit: SubmitHandler<LoginValues> = async (values) => {
@@ -75,8 +74,8 @@ export function LoginForm() {
   return (
     <div className="w-full max-w-[404px] space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium text-black">Welcome back!</h1>
-        <p className="text-base text-black">Enter your Credentials to access your account</p>
+        <h1 className="heading-section text-ink">Welcome back!</h1>
+        <p className="text-base text-ink">Enter your email and password to open your account.</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -87,8 +86,8 @@ export function LoginForm() {
                 {item.label}
               </FieldLabel>
               {item.name === "password" && (
-                <Link href="/forgot-password" className="text-xs text-[#0C2A92] hover:underline">
-                  forgot password
+                <Link href="/forgot-password" className="text-xs text-forest hover:underline">
+                  Forgot password?
                 </Link>
               )}
             </div>
@@ -97,24 +96,19 @@ export function LoginForm() {
               type={item.type}
               placeholder={item.placeholder}
               aria-invalid={!!errors[item.name]}
-              className="h-9 rounded-[10px] border-[#D9D9D9] placeholder:text-[#D9D9D9]"
+              className="placeholder:text-stone"
               {...register(item.name, item.rules)}
             />
             {errors[item.name] && <FieldError errors={[errors[item.name]]} />}
           </Field>
         ))}
 
-        <label className="flex items-center gap-2 text-xs text-black">
-          <input type="checkbox" className="h-3 w-3 accent-[#3A5B22]" {...register("remember")} />
-          Remember for 30 days
-        </label>
-
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="h-9 w-full rounded-[10px] bg-[#3A5B22] text-[13px] font-bold hover:bg-[#2F4A1B]"
+          className="w-full"
         >
-          {isSubmitting ? "Logging in..." : "Login"}
+          {isSubmitting ? "Logging in..." : "Log in"}
         </Button>
 
         {message && (
@@ -124,12 +118,10 @@ export function LoginForm() {
         )}
       </form>
 
-      <SocialButtons />
-
-      <p className="text-center text-sm text-black">
+      <p className="text-center text-sm text-ink">
         Don&apos;t have an account?{" "}
-        <Link href={`/signup${next !== "/events" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium text-[#0F3DDE] hover:underline">
-          Sign Up
+        <Link href={`/signup${next !== "/events" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium text-forest hover:underline">
+          Sign up
         </Link>
       </p>
     </div>

@@ -1,10 +1,10 @@
 // Static content for the about page sections.
 import { FaHandshake, FaLeaf, FaMapMarkedAlt, FaMoneyBillWave, FaShieldAlt, FaUsers } from "react-icons/fa";
-import avatar1 from "@images/images/avatar1.jpg";
-import avatar2 from "@images/images/avatar2.jpg";
-import avatar3 from "@images/images/avatar3.jpg";
 import camping2 from "@images/images/camping2.jpg";
 import landscape from "@images/images/landscape.jpg";
+import mahruki from "@images/images/people/nasuh-mahruki.jpg";
+import tekin from "@images/images/people/mustafa-tekin.jpg";
+import uluocak from "@images/images/people/ugur-uluocak.jpg";
 import type { AboutFeature, AboutStat, CollectiveImage, TeamMember, TimelineItem } from "@/types/about";
 
 export const collectiveImages: CollectiveImage[] = [
@@ -35,8 +35,31 @@ export const aboutFeatures: AboutFeature[] = [
   { title: "Organized by members", description: "Trusted members help plan and lead the events they love.", icon: FaHandshake },
 ];
 
+// Real mountaineers, shown as inspiration. They do not work for or endorse NatureGuard.
+// Facts: Wikipedia (Mahruki, Uluocak); Milliyet 17 Aug 2020 and Posta 5 Mar 2023 (Tekin).
 export const teamMembers: TeamMember[] = [
-  { name: "Mert Yılmaz", role: "Founder and Hike Leader", image: avatar1 },
-  { name: "Elif Kaya", role: "Community Manager", image: avatar3 },
-  { name: "Can Demir", role: "Camping Coordinator", image: avatar2 },
+  {
+    name: "Nasuh Mahruki",
+    role: "Mountaineer, writer and photographer",
+    bio: "The first Turkish climber on the summit of Everest, in 1995, and on all Seven Summits. He co-founded the AKUT search and rescue association.",
+    image: mahruki,
+    focus: "50% 30%",
+    credit: "Levent, CC BY-SA 3.0",
+  },
+  {
+    name: "Uğur Uluocak",
+    role: "Mountaineer and photographer, 1962–2003",
+    bio: "He climbed Cho Oyu alone in 1999 and photographed expeditions for Atlas, the Turkish nature and outdoor magazine.",
+    image: uluocak,
+    focus: "50% 40%",
+    credit: "Ahmetcoxall, public domain",
+  },
+  {
+    name: "Mustafa Tekin",
+    role: "Mountain guide, died 2023",
+    bio: "He reached the summit of Mount Ararat about 160 times, led an outdoor sports club in Erzurum, and joined mountain rescue teams.",
+    image: tekin,
+    focus: "50% 25%",
+    credit: "Mountainnes, CC BY-SA 4.0",
+  },
 ];

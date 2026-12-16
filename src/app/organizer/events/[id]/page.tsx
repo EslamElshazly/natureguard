@@ -38,21 +38,21 @@ export default async function ManageEventPage({ params }: Props) {
   const needSeat = active.filter((p) => p.needsSeat).length;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-28">
-      <Link href="/organizer" className="text-sm text-[#6A7282] hover:underline">
+    <div className="shell max-w-5xl pb-20 pt-12">
+      <Link href="/organizer" className="text-sm text-stone hover:underline">
         ← My events
       </Link>
 
       <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#6A7282]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-stone">
             {event.type} · {event.status}
           </p>
-          <h1 className="text-3xl font-semibold text-[#1E2939]">{event.title}</h1>
-          <p className="text-sm text-[#6A7282]">
+          <h1 className="heading-section text-ink">{event.title}</h1>
+          <p className="text-sm text-stone">
             {formatEventDate(event.startsAt)} · {event.meetingPoint} · {formatTry(event.feeKurus)}
           </p>
-          <Link href={`/events/${event.id}`} className="text-sm font-medium text-[#3F7D4E] underline">
+          <Link href={`/events/${event.id}`} className="text-sm font-medium text-forest underline">
             View public page
           </Link>
         </div>
@@ -70,9 +70,9 @@ export default async function ManageEventPage({ params }: Props) {
               ]
             : [{ label: "Waiting for payment", value: active.filter((p) => p.status === "pending_payment").length }]),
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl bg-[#F6F7F4] p-4">
-            <dt className="text-xs text-[#6A7282]">{stat.label}</dt>
-            <dd className="text-2xl font-bold text-[#1E2939]">{stat.value}</dd>
+          <div key={stat.label} className="rounded-xl bg-moss p-4">
+            <dt className="text-xs text-stone">{stat.label}</dt>
+            <dd className="text-2xl font-bold text-ink">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -84,7 +84,7 @@ export default async function ManageEventPage({ params }: Props) {
       )}
 
       <section className="mt-10 space-y-3">
-        <h2 className="text-lg font-semibold text-[#1E2939]">Participants</h2>
+        <h2 className="text-lg font-semibold text-ink">Participants</h2>
         <ParticipantsTable
           eventId={event.id}
           eventStatus={event.status}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { contactBody, newsletterBody } from "../../src/modules/contact/contact.routes.js";
 import { createEventBody } from "../../src/modules/events/events.schemas.js";
 import { isProfileComplete, updateMyProfileBody } from "../../src/modules/profiles/profiles.schemas.js";
 
@@ -53,5 +54,20 @@ describe("profile validation", () => {
   it("needs name, phone and birth date to be complete", () => {
     expect(isProfileComplete({ fullName: "Ayşe", phone: "+905551112233", birthDate: "1990-01-01" })).toBe(true);
     expect(isProfileComplete({ fullName: "Ayşe", phone: null, birthDate: "1990-01-01" })).toBe(false);
+  });
+});
+
+describe("contact form validation", () => {
+  const message = { name: "Ada", email: " Ada@Example.com ", subject: "Question", message: "Is the trail open?" };
+
+  it("accepts a complete message and normalises the email", () => {
+    expect(contactBody.parse(message).email).toBe("ada@example.com");
+  });
+
+  it("rejects a bad email, an empty message and unknown fields", () => {
+    expect(contactBody.safeParse({ ...message, email: "ada" }).success).toBe(false);
+    expect(contactBody.safeParse({ ...message, message: "  " }).success).toBe(false);
+    expect(contactBody.safeParse({ ...message, admin: true }).success).toBe(false);
+    expect(newsletterBody.safeParse({ email: "nope" }).success).toBe(false);
   });
 });

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm, type RegisterOptions, type SubmitHandler } from "react-hook-form";
-import { SocialButtons } from "@/components/auth/social-buttons";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -92,7 +91,7 @@ export function SignupForm() {
 
   return (
     <div className="w-full max-w-[404px] space-y-6">
-      <h1 className="text-3xl font-medium text-black">Get Started Now</h1>
+      <h1 className="heading-section text-ink">Get Started Now</h1>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {signupFields.map((item) => (
@@ -105,7 +104,7 @@ export function SignupForm() {
               type={item.type}
               placeholder={item.placeholder}
               aria-invalid={!!errors[item.name]}
-              className="h-9 rounded-[10px] border-[#D9D9D9] placeholder:text-[#D9D9D9]"
+              className="placeholder:text-stone"
               {...register(item.name, item.rules)}
             />
             {errors[item.name] && <FieldError errors={[errors[item.name]]} />}
@@ -113,10 +112,10 @@ export function SignupForm() {
         ))}
 
         <Field data-invalid={!!errors.terms}>
-          <label className="flex items-center gap-2 text-xs text-black">
+          <label className="flex items-center gap-2 text-sm text-ink">
             <input
               type="checkbox"
-              className="h-3 w-3 accent-[#3A5B22]"
+              className="h-4 w-4 accent-forest"
               {...register("terms", { validate: (value) => value || "You must accept the terms & policy" })}
             />
             I agree to the <span className="underline">terms &amp; policy</span>
@@ -127,30 +126,22 @@ export function SignupForm() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="h-9 w-full rounded-[10px] bg-[#3A5B22] text-[13px] font-bold hover:bg-[#2F4A1B]"
+          className="w-full"
         >
-          {isSubmitting ? "Creating account..." : "Signup"}
+          {isSubmitting ? "Creating account..." : "Sign up"}
         </Button>
 
         {message && (
-          <p role="alert" className={message.tone === "error" ? "text-sm text-red-600" : "text-sm text-[#3F7D4E]"}>
+          <p role="alert" className={message.tone === "error" ? "text-sm text-red-600" : "text-sm text-forest"}>
             {message.text}
           </p>
         )}
       </form>
 
-      <div className="relative flex items-center">
-        <div className="flex-1 border-t border-[#D9D9D9]" />
-        <span className="px-3 text-[10px] text-black">Or</span>
-        <div className="flex-1 border-t border-[#D9D9D9]" />
-      </div>
-
-      <SocialButtons />
-
-      <p className="text-center text-sm text-black">
+      <p className="text-center text-sm text-ink">
         Have an account?{" "}
-        <Link href="/login" className="font-medium text-[#0F3DDE] hover:underline">
-          Sign In
+        <Link href="/login" className="font-medium text-forest hover:underline">
+          Log in
         </Link>
       </p>
     </div>

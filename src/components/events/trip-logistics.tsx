@@ -44,11 +44,11 @@ export function TripLogistics({ eventId, confirmed }: Props) {
   };
 
   if (error) return <p role="alert" className="text-sm text-red-600">{error}</p>;
-  if (!transport || !meals) return <p className="text-sm text-[#6A7282]">Loading trip details...</p>;
+  if (!transport || !meals) return <p className="text-sm text-stone">Loading trip details...</p>;
 
   return (
-    <section className="space-y-6 rounded-2xl border border-[#E5E7EB] bg-[#FBFBF8] p-6">
-      <h2 className="text-xl font-semibold text-[#1E2939]">Your trip</h2>
+    <section className="space-y-6 rounded-2xl border border-line bg-moss p-6">
+      <h2 className="text-xl font-semibold text-ink">Your trip</h2>
       <TransportPanel transport={transport} eventId={eventId} confirmed={confirmed} onChange={refresh} />
       <MealsPanel meals={meals} onChange={refresh} />
     </section>
@@ -93,7 +93,7 @@ function TransportPanel({
 
   return (
     <div className="space-y-3">
-      <h3 className="font-semibold text-[#1E2939]">Getting there</h3>
+      <h3 className="font-semibold text-ink">Getting there</h3>
 
       {myCar ? (
         <CarCard car={myCar} title="You are driving" showPhones>
@@ -125,11 +125,11 @@ function TransportPanel({
       ) : (
         <div className="space-y-3 rounded-xl bg-white p-4">
           {me.needsSeat ? (
-            <p className="text-sm text-[#364153]">
+            <p className="text-sm text-ink-soft">
               You asked for a seat. The organizer will put you in a car and the driver&apos;s details will appear here.
             </p>
           ) : (
-            <p className="text-sm text-[#364153]">You are arranging your own transport.</p>
+            <p className="text-sm text-ink-soft">You are arranging your own transport.</p>
           )}
           <div className="flex flex-wrap gap-2">
             <Button
@@ -150,7 +150,7 @@ function TransportPanel({
               </Button>
             )}
           </div>
-          {!confirmed && <p className="text-xs text-[#6A7282]">You can offer your car once your booking is confirmed.</p>}
+          {!confirmed && <p className="text-xs text-stone">You can offer your car once your booking is confirmed.</p>}
           {offering && (
             <OfferCarForm
               onCancel={() => setOffering(false)}
@@ -166,12 +166,12 @@ function TransportPanel({
       )}
 
       {transport.otherCars.length > 0 && (
-        <p className="text-xs text-[#6A7282]">
+        <p className="text-xs text-stone">
           Other cars:{" "}
           {transport.otherCars.map((car) => `${car.driverName} (${car.free} of ${car.seats} seats free)`).join(", ")}
         </p>
       )}
-      {message && <p className="text-sm text-[#6A7282]">{message}</p>}
+      {message && <p className="text-sm text-stone">{message}</p>}
     </div>
   );
 }
@@ -181,27 +181,27 @@ function CarCard({ car, title, showPhones, children }: { car: ApiCar; title: str
     <div className="space-y-3 rounded-xl bg-white p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="font-medium text-[#1E2939]">{title}</p>
-          <p className="text-sm text-[#6A7282]">
+          <p className="font-medium text-ink">{title}</p>
+          <p className="text-sm text-stone">
             {[car.vehicleDescription, car.plate].filter(Boolean).join(" · ") || "Vehicle details not added"} · {car.taken}/{car.seats} seats
             taken
           </p>
-          {car.notes && <p className="text-sm text-[#6A7282]">{car.notes}</p>}
+          {car.notes && <p className="text-sm text-stone">{car.notes}</p>}
         </div>
         {children}
       </div>
-      <ul className="space-y-1 text-sm text-[#364153]">
+      <ul className="space-y-1 text-sm text-ink-soft">
         <li>
           <span className="font-medium">Driver:</span> {car.driver.fullName}
-          {showPhones && car.driver.phone && <a href={`tel:${car.driver.phone}`} className="ml-2 text-[#3F7D4E] underline">{car.driver.phone}</a>}
+          {showPhones && car.driver.phone && <a href={`tel:${car.driver.phone}`} className="ml-2 text-forest underline">{car.driver.phone}</a>}
         </li>
         {car.passengers.map((p) => (
           <li key={p.assignmentId}>
             <span className="font-medium">Passenger:</span> {p.fullName}
-            {showPhones && p.phone && <a href={`tel:${p.phone}`} className="ml-2 text-[#3F7D4E] underline">{p.phone}</a>}
+            {showPhones && p.phone && <a href={`tel:${p.phone}`} className="ml-2 text-forest underline">{p.phone}</a>}
           </li>
         ))}
-        {car.passengers.length === 0 && <li className="text-[#6A7282]">No passengers yet.</li>}
+        {car.passengers.length === 0 && <li className="text-stone">No passengers yet.</li>}
       </ul>
     </div>
   );
@@ -225,7 +225,7 @@ function OfferCarForm({ onSubmit, onCancel }: { onSubmit: (values: object) => Pr
     });
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="grid gap-3 border-t border-[#E5E7EB] pt-3 md:grid-cols-2">
+    <form onSubmit={handleSubmit(submit)} className="grid gap-3 border-t border-line pt-3 md:grid-cols-2">
       <Field data-invalid={!!errors.seats}>
         <FieldLabel htmlFor="seats">Free seats (not counting you)</FieldLabel>
         <Input
@@ -233,26 +233,26 @@ function OfferCarForm({ onSubmit, onCancel }: { onSubmit: (values: object) => Pr
           type="number"
           min={1}
           max={8}
-          className="h-9"
+         
           {...register("seats", { valueAsNumber: true, min: { value: 1, message: "At least 1" }, max: { value: 8, message: "At most 8" } })}
         />
         {errors.seats && <FieldError errors={[errors.seats]} />}
       </Field>
       <Field>
         <FieldLabel htmlFor="vehicleDescription">Car</FieldLabel>
-        <Input id="vehicleDescription" className="h-9" placeholder="White Fiat Egea" {...register("vehicleDescription")} />
+        <Input id="vehicleDescription" placeholder="White Fiat Egea" {...register("vehicleDescription")} />
       </Field>
       <Field>
         <FieldLabel htmlFor="plate">Plate (optional)</FieldLabel>
-        <Input id="plate" className="h-9" placeholder="34 ABC 123" {...register("plate")} />
+        <Input id="plate" placeholder="34 ABC 123" {...register("plate")} />
       </Field>
       <Field>
         <FieldLabel htmlFor="notes">Notes (optional)</FieldLabel>
-        <Input id="notes" className="h-9" placeholder="Leaving from Kadıköy at 13:00" {...register("notes")} />
+        <Input id="notes" placeholder="Leaving from Kadıköy at 13:00" {...register("notes")} />
       </Field>
-      <p className="text-xs text-[#6A7282] md:col-span-2">Your phone number and car details are shared only with your passengers and the organizer.</p>
+      <p className="text-xs text-stone md:col-span-2">Your phone number and car details are shared only with your passengers and the organizer.</p>
       <div className="flex gap-2 md:col-span-2">
-        <Button type="submit" size="sm" disabled={isSubmitting} className="bg-[#3A5B22] hover:bg-[#2F4A1B]">
+        <Button type="submit" size="sm" disabled={isSubmitting}>
           Offer my car
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={onCancel}>
@@ -300,37 +300,37 @@ function MealsPanel({ meals, onChange }: { meals: ApiMeals; onChange: () => Prom
 
   return (
     <div className="space-y-3">
-      <h3 className="font-semibold text-[#1E2939]">Meals</h3>
+      <h3 className="font-semibold text-ink">Meals</h3>
       {meals.meals.length === 0 ? (
-        <p className="text-sm text-[#6A7282]">The organizer has not added meal options yet.</p>
+        <p className="text-sm text-stone">The organizer has not added meal options yet.</p>
       ) : (
         <>
           <ul className="space-y-2">
             {meals.meals.map((meal) => (
               <li key={meal.id}>
                 <label className="flex items-start gap-3 rounded-xl bg-white p-3 text-sm">
-                  <input type="checkbox" className="mt-1 h-4 w-4 accent-[#3A5B22]" checked={chosen.has(meal.id)} onChange={() => toggle(meal.id)} />
+                  <input type="checkbox" className="mt-1 h-4 w-4 accent-forest" checked={chosen.has(meal.id)} onChange={() => toggle(meal.id)} />
                   <span className="flex-1">
-                    <span className="font-medium text-[#1E2939]">{meal.name}</span>
-                    {meal.description && <span className="block text-[#6A7282]">{meal.description}</span>}
+                    <span className="font-medium text-ink">{meal.name}</span>
+                    {meal.description && <span className="block text-stone">{meal.description}</span>}
                   </span>
-                  {meal.estimatedCostKurus !== null && <span className="text-[#8B5E3C]">~{formatTry(meal.estimatedCostKurus)}</span>}
+                  {meal.estimatedCostKurus !== null && <span className="text-earth">~{formatTry(meal.estimatedCostKurus)}</span>}
                 </label>
               </li>
             ))}
           </ul>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[#364153]">
+            <p className="text-sm text-ink-soft">
               Estimated food cost: <span className="font-semibold">{formatTry(estimate)}</span>{" "}
-              <span className="text-xs text-[#6A7282]">(estimate, separate from the event fee)</span>
+              <span className="text-xs text-stone">(estimate, separate from the event fee)</span>
             </p>
-            <Button size="sm" onClick={save} disabled={busy || !dirty} className="bg-[#3A5B22] hover:bg-[#2F4A1B]">
+            <Button size="sm" onClick={save} disabled={busy || !dirty}>
               {busy ? "Saving..." : "Save meals"}
             </Button>
           </div>
         </>
       )}
-      {message && <p className="text-sm text-[#6A7282]">{message}</p>}
+      {message && <p className="text-sm text-stone">{message}</p>}
     </div>
   );
 }

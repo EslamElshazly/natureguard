@@ -86,31 +86,28 @@ export function BookEventDialog({ event }: { event: EventItem }) {
 
   return (
     <Dialog onOpenChange={onOpenChange}>
-      <DialogTrigger className={cn(buttonVariants(), "w-full bg-[#8B5E3C] hover:bg-[#724C30]")}>
+      <DialogTrigger className={cn(buttonVariants(), "w-full")}>
         Book this event
       </DialogTrigger>
-
       <DialogContent>
-        <DialogTitle className="text-[#1E2939]">Book {event.title}</DialogTitle>
-        <DialogDescription className="mt-1 text-[#6A7282]">
+        <DialogTitle className="text-ink">Book {event.title}</DialogTitle>
+        <DialogDescription className="mt-1 text-stone">
           {event.feeKurus > 0
             ? `This event costs ${formatTry(event.feeKurus)}. Your seat is held for 30 minutes while you pay.`
             : "This event is free. Your seat is confirmed as soon as you book."}
         </DialogDescription>
-
         {done ? (
           <div className="mt-6 space-y-4">
-            <p className="text-sm text-[#364153]">You are booked for {event.title}. See you there!</p>
-            <DialogClose className={cn(buttonVariants(), "w-full bg-[#3F7D4E] hover:bg-[#2F6140]")}>Close</DialogClose>
+            <p className="text-sm text-ink-soft">You are booked for {event.title}. See you there!</p>
+            <DialogClose className={cn(buttonVariants(), "w-full")}>Close</DialogClose>
           </div>
         ) : loadingProfile ? (
-          <p className="mt-6 text-sm text-[#6A7282]">Loading your details...</p>
+          <p className="mt-6 text-sm text-stone">Loading your details...</p>
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
-            <p className="text-sm text-[#364153]">
+            <p className="text-sm text-ink-soft">
               Booking as <span className="font-medium">{profile?.fullName || profile?.email}</span>
             </p>
-
             <Field data-invalid={!!errors.phone}>
               <FieldLabel htmlFor="phone" className="text-sm">
                 Phone number
@@ -120,7 +117,7 @@ export function BookEventDialog({ event }: { event: EventItem }) {
                 type="tel"
                 placeholder="+90 5xx xxx xx xx"
                 aria-invalid={!!errors.phone}
-                className="h-9 rounded-[10px] border-[#D9D9D9] placeholder:text-[#D9D9D9]"
+                className="placeholder:text-stone"
                 {...register("phone", {
                   required: "Phone number is required",
                   validate: (value) => /^\+?[0-9]{10,15}$/.test(value.replace(/[\s()-]/g, "")) || "Enter a valid phone number",
@@ -128,7 +125,6 @@ export function BookEventDialog({ event }: { event: EventItem }) {
               />
               {errors.phone && <FieldError errors={[errors.phone]} />}
             </Field>
-
             <Field data-invalid={!!errors.birthDate}>
               <FieldLabel htmlFor="birthDate" className="text-sm">
                 Birth date
@@ -137,40 +133,35 @@ export function BookEventDialog({ event }: { event: EventItem }) {
                 id="birthDate"
                 type="date"
                 aria-invalid={!!errors.birthDate}
-                className="h-9 rounded-[10px] border-[#D9D9D9]"
                 {...register("birthDate", { required: "Birth date is required" })}
               />
               {errors.birthDate && <FieldError errors={[errors.birthDate]} />}
-              <p className="text-xs text-[#6A7282]">You must be at least 18 to join events.</p>
+              <p className="text-xs text-stone">You must be at least 18 to join events.</p>
             </Field>
-
             {camping && (
               <fieldset className="space-y-2">
-                <legend className="text-sm font-medium text-[#1E2939]">Getting there</legend>
+                <legend className="text-sm font-medium text-ink">Getting there</legend>
                 {[
                   { value: "none", label: "I will arrange my own transport" },
                   { value: "car", label: "I have a car and can offer seats" },
                   { value: "seat", label: "I need a seat in someone's car" },
                 ].map((option) => (
-                  <label key={option.value} className="flex items-center gap-2 text-sm text-[#364153]">
-                    <input type="radio" value={option.value} className="h-4 w-4 accent-[#3A5B22]" {...register("transport")} />
+                  <label key={option.value} className="flex items-center gap-2 text-sm text-ink-soft">
+                    <input type="radio" value={option.value} className="h-4 w-4 accent-forest" {...register("transport")} />
                     {option.label}
                   </label>
                 ))}
               </fieldset>
             )}
-
             {event.tools.length > 0 && (
-              <p className="text-sm text-[#6A7282]">Please bring: {event.tools.join(", ")}.</p>
+              <p className="text-sm text-stone">Please bring: {event.tools.join(", ")}.</p>
             )}
-
             {error && (
               <p role="alert" className="text-sm text-red-600">
                 {error}
               </p>
             )}
-
-            <Button type="submit" disabled={isSubmitting || !profile} className="w-full bg-[#8B5E3C] hover:bg-[#724C30]">
+            <Button type="submit" disabled={isSubmitting || !profile} className="w-full">
               {isSubmitting ? "Booking..." : event.feeKurus > 0 ? "Continue to payment" : "Confirm booking"}
             </Button>
           </form>

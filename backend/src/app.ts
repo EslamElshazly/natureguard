@@ -8,6 +8,7 @@ import swaggerUi from "swagger-ui-express";
 import { env } from "./config/env.js";
 import { pool } from "./db/client.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.js";
+import { contactRouter } from "./modules/contact/contact.routes.js";
 import { eventsRouter } from "./modules/events/events.routes.js";
 import { participationsRouter } from "./modules/participations/participations.routes.js";
 import { paymentsRouter } from "./modules/payments/payments.routes.js";
@@ -61,6 +62,7 @@ export function createApp() {
   api.use(mealsRouter);
   api.use(mediaRouter);
   api.use(reviewsRouter);
+  api.use(contactRouter);
   app.use("/api/v1", api);
 
   if (env.NODE_ENV !== "production") {

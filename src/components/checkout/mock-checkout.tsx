@@ -39,18 +39,18 @@ export function MockCheckout({ payment: initial, eventTitle, holdExpiresAt }: Pr
     : null;
 
   return (
-    <div className="space-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm">
+    <div className="space-y-6 rounded-2xl border border-line bg-white p-6 shadow-sm">
       <div className="space-y-1">
         <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Test checkout, no real money</p>
-        <h1 className="text-2xl font-semibold text-[#1E2939]">{eventTitle}</h1>
-        <p className="text-3xl font-bold text-[#3F7D4E]">{formatTry(payment.amountKurus)}</p>
+        <h1 className="text-2xl font-semibold text-ink">{eventTitle}</h1>
+        <p className="text-3xl font-bold text-forest">{formatTry(payment.amountKurus)}</p>
       </div>
 
       {payment.status === "pending" ? (
         <>
-          {holdTime && <p className="text-sm text-[#6A7282]">Your seat is held until {holdTime} (Istanbul time).</p>}
+          {holdTime && <p className="text-sm text-stone">Your seat is held until {holdTime} (Istanbul time).</p>}
           <div className="grid gap-3">
-            <Button onClick={() => complete("success")} disabled={!!busy} className="bg-[#3F7D4E] hover:bg-[#2F6140]">
+            <Button onClick={() => complete("success")} disabled={!!busy}>
               {busy === "success" ? "Paying..." : "Pay (simulate success)"}
             </Button>
             <Button onClick={() => complete("failure")} disabled={!!busy} variant="outline">
@@ -64,7 +64,7 @@ export function MockCheckout({ payment: initial, eventTitle, holdExpiresAt }: Pr
       ) : (
         <div className="space-y-4">
           {payment.status === "succeeded" && participationStatus !== "cancelled" && (
-            <p className="rounded-xl bg-green-50 p-4 text-sm text-[#3F7D4E]">Payment received. Your seat is confirmed!</p>
+            <p className="rounded-xl bg-moss p-4 text-sm text-forest">Payment received. Your seat is confirmed!</p>
           )}
           {payment.status === "refund_required" && (
             <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">
@@ -77,10 +77,10 @@ export function MockCheckout({ payment: initial, eventTitle, holdExpiresAt }: Pr
             </p>
           )}
           {payment.status === "refunded" && (
-            <p className="rounded-xl bg-gray-50 p-4 text-sm text-[#364153]">This payment was refunded.</p>
+            <p className="rounded-xl bg-moss p-4 text-sm text-ink-soft">This payment was refunded.</p>
           )}
           <div className="flex gap-3">
-            <Link href="/bookings" className={cn(buttonVariants(), "flex-1 bg-[#3A5B22] hover:bg-[#2F4A1B]")}>
+            <Link href="/bookings" className={cn(buttonVariants(), "flex-1")}>
               My bookings
             </Link>
             <Link href={`/events/${payment.eventId}`} className={cn(buttonVariants({ variant: "outline" }), "flex-1")}>

@@ -11,15 +11,12 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pb-16 my-12 bg-[#F3F8F4]">
-      <div className="pt-0">
-        <ContactHeader />
-      </div>
-
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-3">
+    <>
+      <ContactHeader />
+      <section className="shell grid gap-12 py-12 md:py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
         <ContactInfo />
         <ContactForm />
       </section>
-    </div>
+    </>
   );
 }

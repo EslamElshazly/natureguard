@@ -56,7 +56,7 @@ export function EventStatusActions({ event, afterDelete }: Props) {
   if (confirming) {
     return (
       <div className="max-w-sm space-y-2 md:text-right">
-        <p className="text-sm text-[#364153]">{confirmText[confirming]}</p>
+        <p className="text-sm text-ink-soft">{confirmText[confirming]}</p>
         <div className="flex gap-2 md:justify-end">
           <Button size="sm" variant="destructive" onClick={() => run(confirming)} disabled={!!pending}>
             {pending ? "Working..." : confirming === "delete" ? "Yes, delete" : "Yes, cancel event"}
@@ -79,7 +79,7 @@ export function EventStatusActions({ event, afterDelete }: Props) {
         )}
         {event.status === "draft" && (
           <>
-            <Button size="sm" onClick={() => request("publish")} disabled={!!pending} className="bg-[#3F7D4E] hover:bg-[#2F6140]">
+            <Button size="sm" onClick={() => request("publish")} disabled={!!pending}>
               {pending === "publish" ? "Publishing..." : "Publish"}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => request("delete")} disabled={!!pending} className="text-red-600">
@@ -88,7 +88,7 @@ export function EventStatusActions({ event, afterDelete }: Props) {
           </>
         )}
         {event.status === "published" && ended && (
-          <Button size="sm" onClick={() => request("complete")} disabled={!!pending} className="bg-[#2F6E9E] hover:bg-[#245780]">
+          <Button size="sm" onClick={() => request("complete")} disabled={!!pending} className="bg-lake hover:bg-lake-dark">
             {pending === "complete" ? "Saving..." : "Mark completed"}
           </Button>
         )}
@@ -98,7 +98,7 @@ export function EventStatusActions({ event, afterDelete }: Props) {
           </Button>
         )}
       </div>
-      {message && <p className="text-sm text-[#6A7282]">{message}</p>}
+      {message && <p className="text-sm text-stone">{message}</p>}
     </div>
   );
 }

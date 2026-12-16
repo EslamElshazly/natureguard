@@ -109,8 +109,8 @@ export function EventForm({ event }: { event?: ApiEvent }) {
     }
   };
 
-  const input = "h-9 rounded-[10px] border-[#D9D9D9]";
-  const select = "h-9 w-full rounded-[10px] border border-[#D9D9D9] bg-white px-3 text-sm disabled:opacity-60";
+  const input = "";
+  const select = "h-11 w-full rounded-lg border border-input bg-white px-3.5 text-sm disabled:opacity-60";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -121,7 +121,7 @@ export function EventForm({ event }: { event?: ApiEvent }) {
             <option value="hiking">Hiking (up to 30 people)</option>
             <option value="camping">Camping (up to 10 people)</option>
           </select>
-          {lockedType && <p className="text-xs text-[#6A7282]">The type cannot change after publishing.</p>}
+          {lockedType && <p className="text-xs text-stone">The type cannot change after publishing.</p>}
         </Field>
         <Field>
           <FieldLabel htmlFor="difficulty">Difficulty</FieldLabel>
@@ -218,7 +218,7 @@ export function EventForm({ event }: { event?: ApiEvent }) {
         <Field>
           <FieldLabel htmlFor="sharedCostTry">Estimated shared costs (TRY, optional)</FieldLabel>
           <Input id="sharedCostTry" type="number" min={0} step="0.01" className={input} placeholder="Fuel, campsite fees..." {...register("sharedCostTry")} />
-          <p className="text-xs text-[#6A7282]">Shown to participants as an estimate, split across everyone booked.</p>
+          <p className="text-xs text-stone">Shown to participants as an estimate, split across everyone booked.</p>
         </Field>
       )}
 
@@ -237,7 +237,7 @@ export function EventForm({ event }: { event?: ApiEvent }) {
             placeholder="https://chat.whatsapp.com/..."
             {...register("whatsappLink", { pattern: { value: /^https?:\/\/\S+$/, message: "Enter a full link" } })}
           />
-          <p className="text-xs text-[#6A7282]">Only people with a booking can see it.</p>
+          <p className="text-xs text-stone">Only people with a booking can see it.</p>
           {errors.whatsappLink && <FieldError errors={[errors.whatsappLink]} />}
         </Field>
         <Field data-invalid={!!errors.coverImageUrl}>
@@ -260,14 +260,14 @@ export function EventForm({ event }: { event?: ApiEvent }) {
       )}
 
       <div className="flex gap-3">
-        <Button type="submit" disabled={isSubmitting} className="bg-[#3A5B22] hover:bg-[#2F4A1B]">
+        <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Saving..." : editing ? "Save changes" : "Create draft"}
         </Button>
         <Link href={editing ? `/organizer/events/${event.id}` : "/organizer"} className={cn(buttonVariants({ variant: "outline" }))}>
           Cancel
         </Link>
       </div>
-      {!editing && <p className="text-xs text-[#6A7282]">New events start as drafts. Publish them when you are ready.</p>}
+      {!editing && <p className="text-xs text-stone">New events start as drafts. Publish them when you are ready.</p>}
     </form>
   );
 }

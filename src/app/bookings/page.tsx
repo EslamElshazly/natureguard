@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = { title: "My Bookings" };
 
 const statusLabel: Record<ApiMyParticipation["status"], { text: string; className: string }> = {
-  confirmed: { text: "Confirmed", className: "bg-green-50 text-[#3F7D4E]" },
+  confirmed: { text: "Confirmed", className: "bg-moss text-forest" },
   pending_payment: { text: "Waiting for payment", className: "bg-amber-50 text-amber-800" },
-  attended: { text: "Attended", className: "bg-sky-50 text-[#2F6E9E]" },
-  cancelled: { text: "Cancelled", className: "bg-gray-100 text-gray-600" },
+  attended: { text: "Attended", className: "bg-sky-50 text-lake" },
+  cancelled: { text: "Cancelled", className: "bg-moss text-stone" },
 };
 
 const cancelReasonLabel: Record<string, string> = {
@@ -36,15 +36,15 @@ export default async function BookingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-16 pt-28">
-      <h1 className="mb-8 text-3xl font-semibold text-[#1E2939]">My bookings</h1>
+    <div className="shell max-w-4xl pb-20 pt-12">
+      <h1 className="mb-8 heading-section text-ink">My bookings</h1>
 
       {loadError && <p role="alert" className="text-red-600">{loadError}</p>}
 
       {!loadError && bookings.length === 0 && (
-        <div className="space-y-4 rounded-2xl border border-dashed border-[#D9D9D9] p-10 text-center">
-          <p className="text-[#6A7282]">You have not booked any events yet.</p>
-          <Link href="/events" className={cn(buttonVariants(), "bg-[#3A5B22] hover:bg-[#2F4A1B]")}>
+        <div className="space-y-4 rounded-2xl border border-dashed border-line p-10 text-center">
+          <p className="text-stone">You have not booked any events yet.</p>
+          <Link href="/events" className={buttonVariants()}>
             Browse events
           </Link>
         </div>
@@ -57,18 +57,18 @@ export default async function BookingsPage() {
           return (
             <li
               key={booking.id}
-              className="flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between"
+              className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between"
             >
               <div className="space-y-1">
                 <span className={cn("inline-block rounded-full px-3 py-1 text-xs font-semibold", label.className)}>{label.text}</span>
-                <Link href={`/events/${booking.event.id}`} className="block text-lg font-semibold text-[#1E2939] hover:text-[#3F7D4E]">
+                <Link href={`/events/${booking.event.id}`} className="block text-lg font-semibold text-ink hover:text-forest">
                   {booking.event.title}
                 </Link>
-                <p className="text-sm text-[#6A7282]">
+                <p className="text-sm text-stone">
                   {formatEventDate(booking.event.startsAt)} · {booking.event.location} · {formatTry(booking.event.feeKurus)}
                 </p>
                 {booking.status === "cancelled" && booking.cancelReason && (
-                  <p className="text-xs text-[#6A7282]">{cancelReasonLabel[booking.cancelReason] ?? booking.cancelReason}</p>
+                  <p className="text-xs text-stone">{cancelReasonLabel[booking.cancelReason] ?? booking.cancelReason}</p>
                 )}
               </div>
               {upcoming && (booking.status === "confirmed" || booking.status === "pending_payment") && (

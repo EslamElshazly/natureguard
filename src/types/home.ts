@@ -12,6 +12,7 @@ export type TrailCard = {
   title: string;
   description: string;
   image: StaticImageData;
+  href: string;
 };
 
 export type HomeHighlight = {

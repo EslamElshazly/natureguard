@@ -21,6 +21,7 @@ Team: Eslam Ashraf Elshazly (20222022513), Mostafa Tamer Rafik (20232022013). Ad
 | Payments | Test (mock) checkout: 30-minute seat hold, refunds 48h before the start, full refund if the organizer cancels. No real money, no card data. |
 | Camping logistics | Drivers offer cars, the organizer seats passengers, participants choose meals, shared costs shown as estimates. Phone numbers only shared inside the same car. |
 | Photos & reviews | Organizers and attendees upload photos (Supabase Storage). Attendees leave one review per completed event; admins can hide reviews. |
+| Contact | The contact form and the newsletter form save to the database, with a limit per visitor. |
 | Organizer pages | Create/edit/publish/cancel events, see participants, mark attendance, manage cars and meals. |
 
 ## Tech stack
@@ -31,7 +32,7 @@ Team: Eslam Ashraf Elshazly (20222022513), Mostafa Tamer Rafik (20232022013). Ad
 | Backend | Node.js, Express 5, TypeScript, Zod validation, OpenAPI docs |
 | Database | Supabase PostgreSQL with Drizzle ORM and SQL migrations |
 | Auth & files | Supabase Auth (JWT verified by the API), Supabase Storage |
-| Tests | Vitest + Supertest: 15 unit tests, 29 integration tests against the real database |
+| Tests | Vitest + Supertest: 17 unit tests, 29 integration tests against the real database |
 | Hosting | Vercel (frontend and API, Frankfurt region) |
 
 ## Project structure
@@ -44,7 +45,7 @@ Team: Eslam Ashraf Elshazly (20222022513), Mostafa Tamer Rafik (20232022013). Ad
 │   └── lib/             API client, Supabase session helpers
 ├── public/Assets/       Images
 ├── backend/             API (Express)
-│   ├── src/modules/     profiles, events, participations, payments, transport, meals, media, reviews
+│   ├── src/modules/     profiles, events, participations, payments, transport, meals, media, reviews, contact
 │   ├── src/db/          Drizzle schema and database client
 │   ├── drizzle/         SQL migrations
 │   ├── scripts/         Seed data, OpenAPI export, test helpers

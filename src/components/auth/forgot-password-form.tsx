@@ -32,12 +32,12 @@ export function ForgotPasswordForm() {
   return (
     <div className="w-full max-w-[404px] space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium text-black">Forgot your password?</h1>
-        <p className="text-base text-black">Enter your email and we will send you a reset link.</p>
+        <h1 className="heading-section text-ink">Forgot your password?</h1>
+        <p className="text-base text-ink">Enter your email and we will send you a reset link.</p>
       </div>
 
       {sent ? (
-        <p className="text-sm text-[#3F7D4E]">If an account exists for that email, a reset link is on its way.</p>
+        <p className="text-sm text-forest">If an account exists for that email, a reset link is on its way.</p>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <Field data-invalid={!!errors.email}>
@@ -48,7 +48,7 @@ export function ForgotPasswordForm() {
               id="email"
               type="email"
               placeholder="Enter your email"
-              className="h-9 rounded-[10px] border-[#D9D9D9] placeholder:text-[#D9D9D9]"
+              className="placeholder:text-stone"
               {...register("email", {
                 required: "Email is required",
                 pattern: { value: /^\S+@\S+\.\S+$/, message: "Enter a valid email address" },
@@ -56,15 +56,15 @@ export function ForgotPasswordForm() {
             />
             {errors.email && <FieldError errors={[errors.email]} />}
           </Field>
-          <Button type="submit" disabled={isSubmitting} className="h-9 w-full rounded-[10px] bg-[#3A5B22] text-[13px] font-bold hover:bg-[#2F4A1B]">
+          <Button type="submit" disabled={isSubmitting} className="w-full">
             {isSubmitting ? "Sending..." : "Send reset link"}
           </Button>
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         </form>
       )}
 
-      <p className="text-center text-sm text-black">
-        <Link href="/login" className="font-medium text-[#0F3DDE] hover:underline">
+      <p className="text-center text-sm text-ink">
+        <Link href="/login" className="font-medium text-forest hover:underline">
           Back to login
         </Link>
       </p>

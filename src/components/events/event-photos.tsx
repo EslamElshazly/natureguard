@@ -1,21 +1,26 @@
-// Cover photo of an event. Remote URLs are shown unoptimized since their host is not configured.
+// Cover photo of an event. Photos on other hosts are shown as they are, without resizing.
 import Image, { type StaticImageData } from "next/image";
+import { ViewTransition } from "react";
 
-export function EventPhotos({ photos, title }: { photos: (StaticImageData | string)[]; title: string }) {
+type EventPhotosProps = { eventId: string; photos: (StaticImageData | string)[]; title: string };
+
+export function EventPhotos({ eventId, photos, title }: EventPhotosProps) {
   const [cover] = photos;
   if (!cover) return null;
 
   return (
-    <div className="relative h-64 overflow-hidden rounded-2xl bg-gray-100 md:h-80">
-      <Image
-        src={cover}
-        alt={title}
-        fill
-        priority
-        unoptimized={typeof cover === "string"}
-        className="object-cover"
-        sizes="(min-width: 1024px) 700px, 100vw"
-      />
-    </div>
+    <ViewTransition name={`event-${eventId}`} share="morph" default="none">
+      <div className="relative h-72 overflow-hidden rounded-3xl bg-moss md:h-[460px]">
+        <Image
+          src={cover}
+          alt={title}
+          fill
+          priority
+          unoptimized={typeof cover === "string" && cover.startsWith("http")}
+          className="object-cover"
+          sizes="(min-width: 1280px) 1216px, 100vw"
+        />
+      </div>
+    </ViewTransition>
   );
 }

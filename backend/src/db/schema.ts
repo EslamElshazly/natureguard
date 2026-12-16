@@ -404,6 +404,26 @@ export const reviews = app.table(
   ],
 );
 
+/** Messages from the public contact form. */
+export const contactMessages = app.table(
+  "contact_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    subject: text("subject").notNull(),
+    message: text("message").notNull(),
+    createdAt: timestamps.createdAt,
+  },
+  (table) => [index("contact_messages_created_idx").on(table.createdAt)],
+);
+
+/** Addresses that joined the newsletter from the site footer. */
+export const newsletterSubscribers = app.table("newsletter_subscribers", {
+  email: text("email").primaryKey(),
+  createdAt: timestamps.createdAt,
+});
+
 export type EventMedia = typeof eventMedia.$inferSelect;
 export type Review = typeof reviews.$inferSelect;
 

@@ -28,15 +28,15 @@ export default async function EditEventPage({ params }: Props) {
   const editable = event.status === "draft" || event.status === "published";
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-28">
-      <Link href={`/organizer/events/${event.id}`} className="text-sm text-[#6A7282] hover:underline">
+    <div className="mx-auto max-w-3xl px-4 pb-16 pt-12">
+      <Link href={`/organizer/events/${event.id}`} className="text-sm text-stone hover:underline">
         ← {event.title}
       </Link>
-      <h1 className="mb-8 mt-2 text-3xl font-semibold text-[#1E2939]">Edit event</h1>
+      <h1 className="mb-8 mt-2 heading-section text-ink">Edit event</h1>
       {editable ? (
         <EventForm event={event} />
       ) : (
-        <p className="text-[#6A7282]">A {event.status} event cannot be edited.</p>
+        <p className="text-stone">A {event.status} event cannot be edited.</p>
       )}
     </div>
   );

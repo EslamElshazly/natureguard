@@ -21,7 +21,11 @@ export type AboutFeature = {
 export type TeamMember = {
   name: string;
   role: string;
+  bio: string;
   image: StaticImageData;
+  /** CSS object-position that keeps the face in frame. */
+  focus: string;
+  credit: string;
 };
 
 export type CollectiveImage = {

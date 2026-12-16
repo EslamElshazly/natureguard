@@ -1,5 +1,4 @@
 // Event helpers: URL filters, API query mapping, and turning API events into UI shapes.
-import avatar1 from "@images/images/avatar1.jpg";
 import camping from "@images/images/camping.jpg";
 import hiking from "@images/images/hiking.jpg";
 import type { ApiEvent } from "@/lib/api";
@@ -73,6 +72,18 @@ export function fallbackImage(type: ApiEvent["type"]) {
   return type === "camping" ? camping : hiking;
 }
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://natureguard-web.vercel.app";
+
+/** Photos hosted on this site become local paths, so next/image can resize them. */
+function coverImage(event: ApiEvent) {
+  const url = event.coverImageUrl;
+  if (!url) return fallbackImage(event.type);
+  for (const origin of [SITE_URL, "https://natureguard-web.vercel.app"]) {
+    if (url.startsWith(`${origin}/Assets/`)) return url.slice(origin.length);
+  }
+  return url;
+}
+
 export function toEventItem(event: ApiEvent): EventItem {
   const start = istanbulParts(event.startsAt);
   const end = istanbulParts(event.endsAt);
@@ -94,7 +105,7 @@ export function toEventItem(event: ApiEvent): EventItem {
     capacity: event.capacity,
     feeKurus: event.feeKurus,
     tools: event.tools,
-    image: event.coverImageUrl ?? fallbackImage(event.type),
+    image: coverImage(event),
     status: event.status,
     whatsappLink: event.whatsappLink,
     sharedCost: event.estimatedSharedCost,
@@ -123,7 +134,7 @@ export function toEventDetail(event: ApiEvent): EventDetail {
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
   return {
-    host: { name: event.organizer.fullName || "NatureGuard organizer", role: "Event organizer", avatar: avatar1 },
+    host: { name: event.organizer.fullName || "NatureGuard organizer", role: "Event organizer" },
     intro: paragraphs.length ? paragraphs : ["The organizer has not added a description yet."],
     sections: [],
     joinSteps,

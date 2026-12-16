@@ -11,11 +11,11 @@ export default async function NewEventPage() {
   if (!canOrganize(session?.profile)) return <OrganizerOnly />;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-28">
-      <Link href="/organizer" className="text-sm text-[#6A7282] hover:underline">
+    <div className="mx-auto max-w-3xl px-4 pb-16 pt-12">
+      <Link href="/organizer" className="text-sm text-stone hover:underline">
         ← My events
       </Link>
-      <h1 className="mb-8 mt-2 text-3xl font-semibold text-[#1E2939]">New event</h1>
+      <h1 className="mb-8 mt-2 heading-section text-ink">New event</h1>
       <EventForm />
     </div>
   );

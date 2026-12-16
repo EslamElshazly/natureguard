@@ -1,9 +1,10 @@
 // Static content for the home page sections.
 import { Backpack, FileText, Leaf, Map as MapIcon, Mountain, MessageCircle, Tent, ThumbsUp } from "lucide-react";
 import camping2 from "@images/images/camping2.jpg";
-import landscape from "@images/images/landscape.jpg";
-import stargrazing from "@images/images/stargrazing.jpg";
-import tress from "@images/images/tress.jpg";
+import camping3 from "@images/images/camping3.jpg";
+import climbing from "@images/images/climbing.jpg";
+import cappadocia from "@images/images/places/cappadocia.jpg";
+import kilyos from "@images/images/places/kilyos.jpg";
 import type { FavoriteTrail, HomeFeature, HomeHighlight, TrailCard } from "@/types/home";
 
 export const homeFeatures: HomeFeature[] = [
@@ -30,11 +31,11 @@ export const homeFeatures: HomeFeature[] = [
 ];
 
 export const trailCards: TrailCard[] = [
-  { title: "Family Holidays", description: "Fun-filled trails everyone in the family will love.", image: landscape },
-  { title: "Romantic Getaways", description: "Create unforgettable memories with your loved one.", image: camping2 },
-  { title: "Adventure Escapes", description: "Conquer mountains, forests, and untamed ridgelines.", image: stargrazing },
-  { title: "Cultural Journeys", description: "Hike through villages and trails rich in local heritage.", image: tress },
-  { title: "Island Retreats", description: "Relax after the trail on sun-drenched coastal paths.", image: landscape },
+  { title: "Family Holidays", description: "Fun-filled trails everyone in the family will love.", image: camping3, href: "/events?tab=Free" },
+  { title: "Romantic Getaways", description: "Create unforgettable memories with your loved one.", image: camping2, href: "/events?type=Camping" },
+  { title: "Adventure Escapes", description: "Conquer mountains, forests, and untamed ridgelines.", image: climbing, href: "/events?type=Hiking" },
+  { title: "Cultural Journeys", description: "Hike through villages and trails rich in local heritage.", image: cappadocia, href: "/events?q=Cappadocia" },
+  { title: "Island Retreats", description: "Relax after the trail on sun-drenched coastal paths.", image: kilyos, href: "/events?q=Coast" },
 ];
 
 export const homeHighlights: HomeHighlight[] = [
@@ -45,7 +46,7 @@ export const homeHighlights: HomeHighlight[] = [
 ];
 
 export const favoriteTrail: FavoriteTrail = {
-  title: "Dolomites, Italy",
+  title: "Lycian Way, Türkiye",
   description:
-    "Jagged peaks, alpine huts, and well-marked ridge trails that suit both first-time hikers and seasoned trekkers.",
+    "A waymarked coastal path of about 760 km between Fethiye and Antalya, with stages for first-time hikers and seasoned trekkers.",
 };

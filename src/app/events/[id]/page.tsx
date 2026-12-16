@@ -1,6 +1,8 @@
 // Event details page: the event's story, photo and booking sidebar, loaded from the API.
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { cache } from "react";
 import { EventContent } from "@/components/events/event-content";
 import { EventGallery } from "@/components/events/event-gallery";
@@ -12,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { ApiError, apiFetch, type ApiEvent } from "@/lib/api";
 import { toEventDetail, toEventItem } from "@/lib/events";
 import { getSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 
 type EventDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -50,18 +53,26 @@ export default async function EventDetailsPage({ params }: EventDetailsPageProps
   const details = toEventDetail(loaded.event);
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-28 lg:grid-cols-[1fr_340px]">
+    <div className="shell pb-20 pt-6 md:pt-8">
+      <Link
+        href="/events"
+        className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-stone transition-colors hover:text-forest"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        All events
+      </Link>
+      <EventPhotos eventId={event.id} photos={[event.image]} title={event.title} />
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">
       <div className="space-y-10">
         <header className="space-y-3">
           <div className="flex gap-2">
-            <Badge>{event.type}</Badge>
+            <Badge className={cn("h-7 rounded-md px-2.5", event.type === "Camping" && "bg-earth")}>{event.type}</Badge>
             {event.status !== "published" && <Badge variant="outline">{event.status}</Badge>}
           </div>
-          <h1 className="text-3xl font-semibold leading-tight text-[#1E2939] md:text-4xl">{event.title}</h1>
-          <p className="text-[#6A7282]">{event.location}</p>
+          <h1 className="heading-page text-ink">{event.title}</h1>
+          <p className="text-lg text-stone">{event.location}</p>
         </header>
 
-        <EventPhotos photos={[event.image]} title={event.title} />
         {event.type === "Camping" &&
           !loaded.manages &&
           (event.myParticipation?.status === "confirmed" || event.myParticipation?.status === "pending_payment") && (
@@ -73,6 +84,7 @@ export default async function EventDetailsPage({ params }: EventDetailsPageProps
       </div>
 
       <EventSidebar event={event} details={details} signedIn={loaded.signedIn} manages={loaded.manages} />
+      </div>
     </div>
   );
 }

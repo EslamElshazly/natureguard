@@ -23,7 +23,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const user = session ? { email: session.profile.email, organizer: canOrganize(session.profile) } : null;
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
         <Navbar user={user} />
         {children}
         <Footer />

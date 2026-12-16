@@ -36,7 +36,7 @@ export type EventItem = {
 };
 
 export type EventDetail = {
-  host: { name: string; role: string; avatar: StaticImageData };
+  host: { name: string; role: string };
   intro: string[];
   sections: { title: string; paragraphs: string[] }[];
   joinSteps: { title: string; description: string }[];

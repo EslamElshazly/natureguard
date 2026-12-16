@@ -61,7 +61,7 @@ export function BookingActions({ participationId, status, paid, startsAt }: Prop
     <div className="flex flex-col items-stretch gap-2 md:items-end">
       {confirming ? (
         <div className="space-y-2 md:text-right">
-          <p className="text-sm text-[#364153]">Cancel this booking?{refundNote && ` ${refundNote}`}</p>
+          <p className="text-sm text-ink-soft">Cancel this booking?{refundNote && ` ${refundNote}`}</p>
           <div className="flex gap-2 md:justify-end">
             <Button size="sm" variant="destructive" onClick={cancel} disabled={busy}>
               {busy ? "Cancelling..." : "Yes, cancel"}
@@ -74,7 +74,7 @@ export function BookingActions({ participationId, status, paid, startsAt }: Prop
       ) : (
         <div className="flex gap-2">
           {status === "pending_payment" && (
-            <Button size="sm" onClick={pay} disabled={busy} className="bg-[#8B5E3C] hover:bg-[#724C30]">
+            <Button size="sm" onClick={pay} disabled={busy}>
               Complete payment
             </Button>
           )}
@@ -83,7 +83,7 @@ export function BookingActions({ participationId, status, paid, startsAt }: Prop
           </Button>
         </div>
       )}
-      {message && <p className="text-sm text-[#6A7282]">{message}</p>}
+      {message && <p className="text-sm text-stone">{message}</p>}
     </div>
   );
 }

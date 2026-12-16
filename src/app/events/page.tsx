@@ -1,5 +1,6 @@
 // Events listing page that reads its filters from the URL and loads matching events from the API.
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { EventFilterBar } from "@/components/events/event-filter-bar";
 import { EventList } from "@/components/events/event-list";
 import { EventTabs } from "@/components/events/event-tabs";
@@ -30,19 +31,29 @@ export default async function EventsPage({ searchParams }: EventsPageProps) {
   }
 
   return (
-    <div className="pt-24">
-      <EventFilterBar filters={filters} />
+    <>
+      <header className="bg-moss">
+        <div className="shell space-y-8 py-12 md:py-16">
+          <div className="space-y-3">
+            <h1 className="heading-page text-ink">Events</h1>
+            <p className="max-w-xl text-lg text-stone">Browse hiking and camping trips from Istanbul and book your seat.</p>
+          </div>
+          <EventFilterBar filters={filters} />
+        </div>
+      </header>
 
-      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16">
+      <section className="shell py-10 md:py-12">
         <EventTabs filters={filters} />
         {loadError ? (
           <p role="alert" className="py-16 text-center text-red-600">
             {loadError}
           </p>
         ) : (
-          <EventList events={shown} past={filters.when === "past"} />
+          <ViewTransition key={JSON.stringify(filters)} enter="swap" exit="swap" default="none">
+            <EventList events={shown} past={filters.when === "past"} />
+          </ViewTransition>
         )}
       </section>
-    </div>
+    </>
   );
 }
